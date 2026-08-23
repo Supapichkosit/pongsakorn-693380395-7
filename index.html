@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>pongsakorn</title>
+</head>
+<body>
+    <h1>ยินดีต้อนรับ!</h1>
+    <p>นี่คือเว็บไซต์แรกที่ฉันสร้างขึ้น</p>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>pongsakorn</title>
+</head>
+<body>
+    <h1>หน้าแนะนำตัวของฉัน</h1>
+
+    <img src="image_200x200.jpg" alt="รูปภาพของฉัน" width="200">
+    <p>สวัสดีครับ นี่คือหน้าเว็บแนะนำตัวของฉัน ราชาcsมข ชายผู้ที่จะเป็นราชาโจรสลัดของโลก  </p>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th colspan="2">ข้อมูลส่วนตัว</th>
+            </tr>
+        </thead>
+        <tbody>
+ 			<tr>
+                <td>รหัสประจำตัว</td>
+                <td>[693380395-7]</td>
+            </tr>
+            <tr>
+                <td>ชื่อ</td>
+                <td>นายพงศกร ชัยโนนสัง</td>
+            </tr>
+            <tr>
+                <td>อีเมล</td>
+                <td>[pongsakorn.chai@kkumail.com]</td>
+            </tr>
+            <tr>
+                <td>ความสนใจ</td>
+                <td>[ การอ่านจิตใจผู้อื่น,ดูหนังแนวนอน,เล่นกีฬาฟันดาบ,สะสมของเก่า,ตามหาonepiece]</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <title>เว็บไซต์ของ[ชื่อของนักศึกษา]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+    <style>
+body {
+            background-color: #8c8d8e;
+            font-family: Itim, sans-serif;
+        }
+        h1 {
+            color: #940f0f;
+            text-align: center;
+        }
+
+        p {
+            font-size: 16px;
+            text-align: center;
+        }
+
+        img {
+            width: 200px;
+            /* กำหนดความกว้างของรูปภาพ */
+            height: 200px;
+            /* กำหนดความสูงของรูปภาพ */
+            border: 10px solid #0e0d0d;
+            /* เพิ่มขอบสีฟ้าทึบขนาด 5px */
+            border-radius: 50%;
+            /* ทำให้รูปภาพเป็นวงกลม */
+            box-shadow: 0 4px 8px rgba(250, 250, 250, 0.2);
+            /* เพิ่มเงาให้รูปภาพ */
+            display: block;
+            /* จัดให้รูปภาพอยู่คนละบรรทัดกับข้อความ */
+            margin: 20px auto;
+            /* จัดให้อยู่กึ่งกลางหน้าเว็บ */
+        }
+
+        table {
+            width: 80%;
+            /* กำหนดความกว้างของตาราง */
+            border-collapse: collapse;
+            /* รวมเส้นขอบของเซลล์ให้เป็นเส้นเดียว */
+            margin: 20px auto;
+            /* จัดให้อยู่กึ่งกลางหน้าเว็บ */
+            background-color: #c2c7c7;
+        }
+        th, td {
+            border: 1px solid #555555;
+            /* เพิ่มเส้นขอบเซลล์ */
+            padding: 12px;
+            /* เพิ่มระยะห่างภายในเซลล์ */
+        }
+        th {
+            background-color: #0d0d0e;
+            /* สีพื้นหลังของหัวตาราง */
+            color: rgb(182, 181, 181);
+            /* สีตัวอักษรของหัวตาราง */
+        }
+        tr:nth-child(even) {
+            background-color: #eef2f2;
+            /* สลับสีพื้นหลังของแถว เพื่อให้อ่านง่ายขึ้น */
+        }
+    </style>
+</head>
+<div class="rbox">
+    <button onclick="start_random()">กดเพื่อสุ่มตัวเลข 6 หลัก</button>
+    <div id="num">------</div>
+</div>
+<script>
+    // ตัวแปร n ใช้เก็บจำนวนรอบที่เหลือในการสุ่มตัวเลข
+    let n = 0;
+    // เลือก div ที่มี id="num" มาเก็บไว้ในตัวแปร numElem
+    let numElem = document.getElementById("num");
+
+    // ฟังก์ชันสำหรับเริ่มการสุ่ม
+    function start_random(){
+        // ถ้า n มีค่ามากกว่า 0 แสดงว่ากำลังสุ่มอยู่ ให้หยุดการทำงาน
+        if(n>0) return;
+        // กำหนดให้ n มีค่าเท่ากับ 50 ซึ่งหมายถึงจะสุ่มตัวเลขทั้งหมด 50 รอบ
+        n = 50;
+        // เรียกฟังก์ชัน next_number() เพื่อเริ่มการสุ่มตัวเลข
+        next_number();
+    }
+    // ฟังก์ชันสำหรับสุ่มตัวเลขในแต่ละรอบ
+    function next_number(){
+        // สุ่มตัวเลขระหว่าง 0 ถึง 999 และแปลงเป็น string
+        var r =  Math.round(Math.random()*999999)+"";
+        // แสดงผลตัวเลขที่สุ่มได้ใน div โดยใช้ padStart เพื่อเติม 0 ข้างหน้าให้ครบ 6 หลัก
+        numElem.innerText = r.padStart(6,'0');
+        // ลดค่า n ลง 1
+        n--;
+        // ถ้า n ยังมากกว่า 0 (ยังสุ่มไม่ครบ 50 รอบ)
+        if(n>0){
+            // หน่วงเวลาแล้วเรียกฟังก์ชัน next_number() อีกครั้ง เพื่อสุ่มตัวเลขรอบต่อไป
+            // โดยความเร็วจะเพิ่มขึ้นเรื่อยๆ
+            setTimeout(next_number,150-n);
+        }
+    }
+</script>
